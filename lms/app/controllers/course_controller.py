@@ -15,8 +15,7 @@ def create_course(
     service: CourseService = Depends(get_course_service),
 ):
     """Create a new course."""
-    course = service.create_course(data)
-    return course.to_dict()
+    return service.create_course(data)
 
 
 @router.get("", response_model=list[CourseResponse])
@@ -24,8 +23,7 @@ def list_courses(
     service: CourseService = Depends(get_course_service),
 ):
     """List all available courses."""
-    courses = service.get_all_courses()
-    return [c.to_dict() for c in courses]
+    return service.get_all_courses()
 
 
 @router.get("/{course_id}", response_model=CourseResponse)
@@ -34,5 +32,4 @@ def get_course(
     service: CourseService = Depends(get_course_service),
 ):
     """Get a course by ID."""
-    course = service.get_course_by_id(course_id)
-    return course.to_dict()
+    return service.get_course_by_id(course_id)

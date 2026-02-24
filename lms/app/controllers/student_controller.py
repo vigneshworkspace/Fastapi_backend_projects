@@ -15,8 +15,7 @@ def register_student(
     service: StudentService = Depends(get_student_service),
 ):
     """Register a new student."""
-    student = service.register_student(data)
-    return student.to_dict()
+    return service.register_student(data)
 
 
 @router.get("/{student_id}", response_model=StudentResponse)
@@ -25,5 +24,4 @@ def get_student(
     service: StudentService = Depends(get_student_service),
 ):
     """Get a student by ID."""
-    student = service.get_student_by_id(student_id)
-    return student.to_dict()
+    return service.get_student_by_id(student_id)

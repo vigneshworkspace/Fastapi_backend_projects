@@ -13,7 +13,8 @@ class LoanService:
     def submit_application(self, applicant_name: str, income: float, loan_amount: float) -> LoanApplication:
         loan = self.repository.create_loan(applicant_name, income, loan_amount)
         if loan_amount > income * self.ELIGIBILITY_MULTIPLIER:
-            self.repository.update_status(loan.application_id, "REJECTED")
+            updated = self.repository.update_status(loan.application_id, "REJECTED")
+            return updated or loan
         return loan
 
     def get_loan(self, loan_id: int) -> LoanApplication:
@@ -43,8 +44,7 @@ class LoanService:
                 detail="Loan amount exceeds eligibility limit",
             )
 
-        self.repository.update_status(loan_id, "APPROVED")
-        return loan
+        return self.repository.update_status(loan_id, "APPROVED") or loan  # type: ignore[return-value]
 
     def reject_loan(self, loan_id: int) -> LoanApplication:
         loan = self.get_loan(loan_id)
@@ -55,5 +55,4 @@ class LoanService:
                 detail="Only pending loans can be rejected",
             )
 
-        self.repository.update_status(loan_id, "REJECTED")
-        return loan
+        return self.repository.update_status(loan_id, "REJECTED") or loan  # type: ignore[return-value]

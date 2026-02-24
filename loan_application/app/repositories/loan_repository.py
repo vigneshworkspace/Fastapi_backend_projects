@@ -28,5 +28,7 @@ class LoanRepository:
     def update_status(self, loan_id: int, status: str) -> Optional[LoanApplication]:
         loan = self._loans.get(loan_id)
         if loan:
-            loan.status = status
-        return loan
+            updated_loan = loan.model_copy(update={"status": status})
+            self._loans[loan_id] = updated_loan
+            return updated_loan
+        return None

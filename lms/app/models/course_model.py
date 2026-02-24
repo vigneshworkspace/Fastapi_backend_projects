@@ -1,17 +1,11 @@
 """Course data model."""
 
+from pydantic import BaseModel
 
-class Course:
+
+class Course(BaseModel):
     """Represents a Course entity."""
 
-    def __init__(self, id: int, title: str, duration: int):
-        self.id = id
-        self.title = title
-        self.duration = duration
-
-    def to_dict(self) -> dict:
-        return {
-            "id": self.id,
-            "title": self.title,
-            "duration": self.duration,
-        }
+    id: int
+    title: str
+    duration: int
