@@ -1,18 +1,23 @@
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
+new/
 
 # Python cache
 __pycache__/
+*.py[cod]
 *.pyc
 *.pyo
 *.pyd
+*.egg-info/
+dist/
+build/
 
 # Environment variables (sensitive)
 .env
 
-# Alembic versions (optional - remove if you want to track migrations)
+# Alembic versions
 # alembic/versions/
 
 # IDE
